@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "name": "Terno Slim Azul Marinho",
+    "price": 1290,
+    "category": "slim",
+    "stock": 14,
+    "image": "/img/terno-azul-marinho-slim.jpg",
+    "description": "Corte ajustado e moderno, ideal para o dia a dia no escritório e eventos corporativos."
+  },
+  {
+    "id": 2,
+    "name": "Terno Clássico Preto",
+    "price": 1490,
+    "category": "classico",
+    "stock": 10,
+    "image": "/img/terno-preto-classico.jpg",
+    "description": "O básico indispensável. Caimento tradicional, perfeito para cerimônias e ocasiões formais."
+  },
+  {
+    "id": 3,
+    "name": "Terno Slim Cinza Grafite",
+    "price": 1350,
+    "category": "slim",
+    "stock": 8,
+    "image": "/img/terno-cinza-grafite-slim.jpg",
+    "description": "Tecido com leve elasticidade que acompanha o movimento sem perder o alinhamento."
+  },
+  {
+    "id": 4,
+    "name": "Terno Transpassado Azul Royal",
+    "price": 1890,
+    "category": "transpassado",
+    "stock": 5,
+    "image": "/img/terno-azul-royal-transpassado.jpg",
+    "description": "Paletó de dois peitos com seis botões, para quem quer um visual elegante e marcante."
+  },
+  {
+    "id": 5,
+    "name": "Terno Casual Bege Linho",
+    "price": 1190,
+    "category": "casual",
+    "stock": 12,
+    "image": "/img/terno-bege-linho-casual.jpg",
+    "description": "Leve e fresco, ótimo para casamentos de dia, eventos ao ar livre e clima quente."
+  },
+  {
+    "id": 6,
+    "name": "Smoking Preto Lapela Cetim",
+    "price": 2290,
+    "category": "smoking",
+    "stock": 6,
+    "image": "/img/smoking-preto-cetim.jpg",
+    "description": "Lapela em cetim e acabamento refinado para eventos de gala e festas de black tie."
+  },
+  {
+    "id": 7,
+    "name": "Terno Clássico Cinza Chumbo",
+    "price": 1420,
+    "category": "classico",
+    "stock": 9,
+    "image": "/img/terno-cinza-chumbo-classico.jpg",
+    "description": "Versátil e atemporal, combina com camisas claras e gravatas de várias cores."
+  },
+  {
+    "id": 8,
+    "name": "Terno Slim Risca de Giz",
+    "price": 1650,
+    "category": "slim",
+    "stock": 4,
+    "image": "/img/terno-risca-de-giz-slim.jpg",
+    "description": "Listras sutis que alongam a silhueta, uma escolha clássica do mundo executivo."
+  },
+  {
+    "id": 9,
+    "name": "Terno Casual Verde Oliva",
+    "price": 1250,
+    "category": "casual",
+    "stock": 7,
+    "image": "/img/terno-verde-oliva-casual.jpg",
+    "description": "Tom diferente e sofisticado, funciona bem com camiseta lisa ou camisa social."
+  },
+  {
+    "id": 10,
+    "name": "Terno Noivo Azul Petróleo",
+    "price": 2190,
+    "category": "noivo",
+    "stock": 3,
+    "image": "/img/terno-azul-petroleo-noivo.jpg",
+    "description": "Pensado para o grande dia: corte slim, tecido nobre e acabamento premium."
+  }
+]
