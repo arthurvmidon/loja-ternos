@@ -1,11 +1,13 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import useFetch from "../hooks/useFetch";
 import { useCart } from "../context/CartContext";
 
 export default function Home() {
   const { addToCart } = useCart();
-  const [category, setCategory] = useState("todos");
+  const [searchParams] = useSearchParams();
+  const [category, setCategory] = useState(searchParams.get("categoria") || "todos");
   const { data: products, loading, error } = useFetch("/products.json");
 
   if (loading) return <p className="cart-empty">Carregando...</p>;
@@ -15,8 +17,10 @@ export default function Home() {
     category === "todos" ? products : products.filter((p) => p.category === category);
 
   return (
-  <>
-    <div className="toolbar">
+    <>
+      <h2 className="section-title">Nossa coleção</h2>
+
+      <div className="toolbar">
         <label htmlFor="category">Categoria</label>
         <select id="category" value={category} onChange={(e) => setCategory(e.target.value)}>
           <option value="todos">Todos</option>

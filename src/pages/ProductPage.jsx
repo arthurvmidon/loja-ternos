@@ -16,7 +16,7 @@ export default function ProductPage() {
 
   return (
     <section className="product-page">
-      <Link to="/">← Voltar para a loja</Link>
+      <Link to="/loja">← Voltar para a loja</Link>
 
       <div className="product-page-content">
         <img src={product.image} alt={product.name} />

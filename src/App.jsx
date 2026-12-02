@@ -1,4 +1,6 @@
-import { Routes, Route, Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Routes, Route, Link, NavLink } from "react-router-dom";
+import Landing from "./pages/Landing";
 import Home from "./pages/Home";
 import ProductPage from "./pages/ProductPage";
 import Cart from "./components/Cart";
@@ -6,21 +8,62 @@ import { useCart } from "./context/CartContext";
 
 export default function App() {
   const { totalItems } = useCart();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 40);
+    }
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <>
-      <header className="site-header">
-        <h1>
-          <Link to="/" className="logo">Loja de Ternos</Link>
-        </h1>
-        <Link to="/carrinho" className="cart-link">
-          Carrinho <span className="cart-count">{totalItems}</span>
+      <div className="topbar">
+        Frete grátis acima de R$ 1.500 · Parcele em até 6x
+      </div>
+
+      <header className={scrolled ? "site-header scrolled" : "site-header"}>
+        <Link to="/" className="brand">
+          <span className="logo">
+            Loja de <span>Ternos</span>
+          </span>
+          <span className="tagline">Alfaiataria &amp; Elegância</span>
         </Link>
+
+        <nav className="nav">
+          <NavLink to="/" end className="nav-link">
+            Início
+          </NavLink>
+          <NavLink to="/loja" className="nav-link">
+            Loja
+          </NavLink>
+          <NavLink to="/carrinho" className="nav-link cart-link">
+            <svg
+              className="cart-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 7h12l1 13H5L6 7z" />
+              <path d="M9 7a3 3 0 0 1 6 0" />
+            </svg>
+            <span className="cart-count">{totalItems}</span>
+            <span className="sr-only">Carrinho</span>
+          </NavLink>
+        </nav>
       </header>
 
       <main className="container">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Landing />} />
+          <Route path="/loja" element={<Home />} />
           <Route path="/produto/:id" element={<ProductPage />} />
           <Route path="/carrinho" element={<Cart />} />
           <Route path="*" element={<p className="cart-empty">Página não encontrada.</p>} />
