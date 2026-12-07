@@ -3,6 +3,8 @@ import { Routes, Route, Link, NavLink } from "react-router-dom";
 import Landing from "./pages/Landing";
 import Home from "./pages/Home";
 import ProductPage from "./pages/ProductPage";
+import Checkout from "./pages/Checkout";
+import Admin from "./pages/Admin";
 import Cart from "./components/Cart";
 import { useCart } from "./context/CartContext";
 
@@ -40,6 +42,9 @@ export default function App() {
           <NavLink to="/loja" className="nav-link">
             Loja
           </NavLink>
+          <NavLink to="/admin" className="nav-link">
+            Admin
+          </NavLink>
           <NavLink to="/carrinho" className="nav-link cart-link">
             <svg
               className="cart-icon"
@@ -66,6 +71,8 @@ export default function App() {
           <Route path="/loja" element={<Home />} />
           <Route path="/produto/:id" element={<ProductPage />} />
           <Route path="/carrinho" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<p className="cart-empty">Página não encontrada.</p>} />
         </Routes>
       </main>
