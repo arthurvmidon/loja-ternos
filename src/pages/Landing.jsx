@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
 import ProductCard from "../components/ProductCard";
 import { useCart } from "../context/CartContext";
+import { API_URL } from "../api";
 
 const categories = [
   { slug: "slim", label: "Slim", text: "Corte ajustado e moderno" },
@@ -22,7 +23,7 @@ const perks = [
 
 export default function Landing() {
   const { addToCart } = useCart();
-  const { data: products, loading, error } = useFetch("/products.json");
+  const { data: products, loading, error } = useFetch(`${API_URL}/products`);
   const [heroFailed, setHeroFailed] = useState(false);
 
   const featured = products ? products.slice(0, 4) : [];

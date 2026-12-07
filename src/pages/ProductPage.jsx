@@ -1,11 +1,12 @@
 import { useParams, Link } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
 import { useCart } from "../context/CartContext";
+import { API_URL } from "../api";
 
 export default function ProductPage() {
   const { id } = useParams();
   const { addToCart } = useCart();
-  const { data: products, loading, error } = useFetch("/products.json");
+  const { data: products, loading, error } = useFetch(`${API_URL}/products`);
 
   if (loading) return <p className="cart-empty">Carregando...</p>;
   if (error) return <p className="cart-empty">Erro: {error}</p>;

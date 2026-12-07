@@ -33,7 +33,7 @@ export default defineConfig({
       workbox: {
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.pathname === "/products.json",
+            urlPattern: ({ url }) => url.pathname === "/products",
             handler: "NetworkFirst",
             options: { cacheName: "api-produtos" },
           },
