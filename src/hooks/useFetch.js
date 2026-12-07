@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import axios from "axios";
 
 export default function useFetch(url) {
   const [data, setData] = useState(null);
@@ -6,29 +7,30 @@ export default function useFetch(url) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
 
     setLoading(true);
     setError(null);
 
-    fetch(url)
-      .then((res) => {
-        if (!res.ok) throw new Error("Falha ao carregar dados");
-        return res.json();
-      })
-      .then((json) => {
-        if (!cancelled) setData(json);
+    axios
+      .get(url, { signal: controller.signal })
+      .then((response) => {
+        const type = response.headers["content-type"] || "";
+
+        if (!type.includes("application/json")) {
+          throw new Error("A resposta não veio em formato JSON");
+        }
+
+        setData(response.data);
       })
       .catch((err) => {
-        if (!cancelled) setError(err.message);
+        if (!axios.isCancel(err)) setError("Falha ao carregar dados");
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
 
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, [url]);
 
   return { data, loading, error };
