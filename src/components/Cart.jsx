@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
 function formatBRL(value) {
@@ -8,7 +9,11 @@ export default function Cart() {
   const { cart, increase, decrease, removeFromCart, totalPrice } = useCart();
 
   if (cart.length === 0) {
-    return <p className="cart-empty">Seu carrinho está vazio.</p>;
+    return (
+      <p className="cart-empty">
+        Seu carrinho está vazio. <Link to="/loja">Ver a loja</Link>
+      </p>
+    );
   }
 
   return (
@@ -36,6 +41,10 @@ export default function Cart() {
       ))}
 
       <p className="cart-total">Total: {formatBRL(totalPrice)}</p>
+
+      <Link to="/checkout" className="btn btn-gold checkout-btn">
+        Finalizar compra
+      </Link>
     </section>
   );
 }
